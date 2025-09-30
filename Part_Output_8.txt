@@ -1,0 +1,178 @@
+SQL*Plus: Release 21.0.0.0.0 - Production on Tue Sep 30 01:32:07 2025
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: system
+Enter password:
+Last Successful login time: Tue Sep 30 2025 01:22:35 +05:30
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> create table library(bookid int, title varchar(20), author varchar(20));
+
+Table created.
+
+SQL> create table libraryaudit as select * from library;
+
+Table created.
+
+SQL> insert into library(bookid, title, author) values(201,'Python','Anita');
+
+1 row created.
+
+SQL> insert into library(bookid, title, author) values(202,'HTML','Rahul');
+
+1 row created.
+
+SQL> insert into library(bookid, title, author) values(203,'CSS','Sita');
+
+1 row created.
+
+SQL> insert into library(bookid, title, author) values(204,'SQL','Nitin');
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\update.sql
+
+Warning: Trigger created with compilation errors.
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\update.sql
+
+Trigger created.
+
+SQL> select * from library;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       202 HTML                 Rahul
+       203 CSS                  Sita
+       204 SQL                  Nitin
+
+SQL> update library set bookid = 205 where title = 'SQL';
+
+1 row updated.
+
+SQL> select * from library;
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       202 HTML                 Rahul
+       203 CSS                  Sita
+       204 SQL                  Nitin
+
+SQL> select * from libraryaudit;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       204 SQL                  Nitin
+
+SQL> delete from library where bookid = 202;
+
+1 row deleted.
+
+SQL> select * from libraryaudit;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       204 SQL                  Nitin
+       202 HTML                 Rahul
+
+SQL> commit;
+
+Commit complete.
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\update.sql
+
+Trigger created.
+
+SQL> select * from library;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       203 CSS                  Sita
+       205 SQL                  Nitin
+
+SQL> create table insertbackup as select * from library;
+
+Table created.
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\after_insert.sql
+create or replace trigger insert
+                          *
+ERROR at line 1:
+ORA-04070: invalid trigger name
+
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\after_insert.sql
+
+Trigger created.
+
+SQL> select * from insertbackup;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       203 CSS                  Sita
+       205 SQL                  Nitin
+
+SQL> insert into library values(206,'JavaScript','Kiran');
+
+1 row created.
+
+SQL> select * from libraryaudit;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       204 SQL                  Nitin
+       202 HTML                 Rahul
+
+SQL> select * from library;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       203 CSS                  Sita
+       205 SQL                  Nitin
+       206 JavaScript           Kiran
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\stat_insert.sql
+
+Trigger created.
+
+SQL> @C:\Users\ADMIN\Desktop\trigger\stat_update.sql
+
+Trigger created.
+
+SQL> select * from library;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       203 CSS                  Sita
+       205 SQL                  Nitin
+       206 JavaScript           Kiran
+
+SQL> select * from libraryaudit;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       204 SQL                  Nitin
+       202 HTML                 Rahul
+
+SQL> select * from insertbackup;
+
+   BOOKID  TITLE                AUTHOR
+---------- -------------------- --------------------
+       201 Python               Anita
+       203 CSS                  Sita
+       205 SQL                  Nitin
+       206 JavaScript           Kiran

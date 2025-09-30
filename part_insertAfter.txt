@@ -1,0 +1,8 @@
+create or replace trigger afterinsert
+after insert on library
+for each row
+begin
+insert into insertbackup (bookid, title, author)
+values(:new.bookid, :new.title, :new.author);
+end;
+/
